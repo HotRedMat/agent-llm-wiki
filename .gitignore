@@ -1,0 +1,11 @@
+target/
+.DS_Store
+.claude/state/
+.env
+.env.*
+*.log
+*.bak
+*.tmp
+*.swp
+*.pem
+*.key

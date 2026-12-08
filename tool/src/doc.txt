@@ -1,0 +1,13 @@
+게임 위키(wiki-game) 도구.
+  search <질의>          관련 페이지 (경로 | 제목 | 상태 | 갱신일 | 요약)
+  new <type> <이름> --title T --summary S [--path 장르[/프로젝트]] [--up U] [--aliases a,b] [--tags a,b]
+                         템플릿으로 만들고 부모에 링크. 이름은 소문자 kebab-case. genre·project 는 --path 필수
+  log <kind> "<제목>" ["본문 줄" ...]   log.md 에 추가 (이 세션의 미반영 목록을 비움)
+  archive <페이지> [--keep N]  옛 이력을 <페이지>-history 로 옮김 (최근 N항목 남김, 기본 10)
+  hist <페이지> "<내용>" [--summary S]  «이력» 끝에 `- 오늘 내용` 추가, updated 갱신
+  ack "<이유>"           반영할 것 없음·기록 금지 (위키에 안 쓰고 이 세션 종료 검사만 통과)
+  hooks                  장르·프로젝트 폴더마다 .claude/settings.json 에 위키 훅을 넣음(빠진 것만, new 도 자동)
+  lint [--all]           연결·형식 검사 (오류면 종료코드 1, --all 은 경고 포함)
+  eval                   보관한 질문(.claude/wiki-data/eval-queries.tsv)으로 검색 품질 재기(모델 호출 없음)
+  tree | usage [--days N] | reseal <이유> | init | selftest | hook-session|prompt|pre|post|stop
+보류 중(ACTIVE false, WIKI_GAME_ROOT 없음)에는 new·log·init·ack·reseal·archive·hist·hooks 를 거부한다.
