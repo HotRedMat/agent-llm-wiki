@@ -6,7 +6,7 @@ edition = "2021"
 [dependencies]
 serde_json = { version = "1", features = ["preserve_order"] }
 regex = { version = "1", default-features = false, features = ["std", "unicode", "perf"] }
-sha2 = "0.10"
+sha2 = "0.11"
 
 [profile.release]
 opt-level = 3
